@@ -1,0 +1,194 @@
+/* ===== Body ===== */
+body {
+  margin: 40px;
+  font-family: 'Creepster', cursive, sans-serif;
+  background: linear-gradient(135deg, #1a1a1a 0%, #4b1a1a 100%);
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  text-align: center;
+}
+
+/* ===== Gallery Grid ===== */
+#gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+/* ===== File Container ===== */
+.file-container {
+  position: relative;
+  background: #2b0b0b;
+  border: 3px dashed orange;
+  border-radius: 12px;
+  padding: 5px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.file-container:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 10px orange, 0 0 15px purple;
+}
+
+/* ===== Media ===== */
+.file-container img,
+.file-container video {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.file-container img:hover,
+.file-container video:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+/* ===== Checkbox ===== */
+.file-checkbox {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 20px;
+  height: 20px;
+  accent-color: orange;
+  cursor: pointer;
+  touch-action: manipulation;
+  z-index: 10;
+}
+
+/* ===== Progress Circle ===== */
+.progress-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0,0,0,0.7);
+  color: #ffcc00;
+  font-weight: bold;
+  font-size: 1rem;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulse 1s infinite;
+  z-index: 5; /* behind checkbox */
+}
+
+@keyframes pulse {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.2); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* ===== File Actions (Tag + Buttons) ===== */
+.file-actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 5px;
+  margin-top: 5px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.file-actions .tag {
+  background: rgba(0,0,0,0.7);
+  color: #ffcc00;
+  font-family: 'Creepster', cursive;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.file-actions .btn {
+  margin: 0;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  border: 2px solid #ff4500;
+  background: linear-gradient(45deg, #ff4500, #ff8c00);
+  color: #fff;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.file-actions .btn:hover {
+  transform: rotate(-3deg) scale(1.05);
+  box-shadow: 0 0 10px #ff4500, 0 0 15px #ffcc00;
+}
+
+/* ===== Global Buttons (Upload/Delete/Download) ===== */
+.btn, #fileInput {
+  margin: 5px 2px 0 2px;
+  padding: 6px 12px;
+  border: 2px solid #ff4500;
+  background: linear-gradient(45deg, #ff4500, #ff8c00);
+  color: #fff;
+  font-family: 'Creepster', cursive;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.btn:hover, #deleteSelected:hover, #downloadSelected:hover, #uploadSelected:hover {
+  transform: rotate(-3deg) scale(1.05);
+  box-shadow: 0 0 10px #ff4500, 0 0 15px #ffcc00;
+}
+
+/* ===== Responsive Adjustments ===== */
+@media (max-width: 768px) {
+  #gallery {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .file-container {
+    padding: 4px;
+  }
+
+  .file-actions .tag {
+    font-size: 0.75rem;
+    padding: 2px 5px;
+  }
+
+  .file-actions .btn {
+    font-size: 0.75rem;
+    padding: 3px 6px;
+  }
+
+  .progress-circle {
+    width: 40px;
+    height: 40px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #gallery {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+
+  .file-container img,
+  .file-container video {
+    max-height: 200px;
+  }
+}
+
+#uploaderFilters {
+  margin: 5px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  transition: max-height 0.3s ease;
+}
+
+#toggleFilters {
+  margin-bottom: 5px;
+}

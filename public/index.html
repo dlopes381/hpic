@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Hallowpics</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <h1>📸 Hallowpics</h1>
+
+  <form id="uploadForm">
+    <input id="fileInput" type="file" name="anyfile" multiple accept="image/*,video/*">
+    <button id="uploadSelected" type="submit" class="btn">Upload</button>
+  </form>
+
+  <h2>Gallery</h2>
+
+  <span>Uploaded By:
+  <div id="uploaderFilterWrapper">
+    <button id="toggleFilters" class="btn">Show Filters ▼</button>
+    <div id="uploaderFilters" style="display:none;"></div>
+  </div>
+  <br/>
+  <p>Actions</p>
+  <button id="downloadSelected" class="btn">Download Selected</button>
+  <button id="deleteSelected" class="btn">Delete Selected</button>
+
+  <div id="gallery"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
