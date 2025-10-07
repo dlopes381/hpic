@@ -9,6 +9,8 @@ const uploadForm = document.getElementById("uploadForm");
 const fileInput = document.getElementById("fileInput");
 const deleteSelectedBtn = document.getElementById("deleteSelected");
 const downloadSelectedBtn = document.getElementById("downloadSelected");
+const selectAllBtn = document.getElementById("selectAll");
+const deselectAllBtn = document.getElementById("deselectAll");
 const uploaderFilters = document.getElementById("uploaderFilters");
 let currentFilter = "All";
 
@@ -63,6 +65,26 @@ async function loadGallery() {
       loadGallery();
     };
 
+    deselectAllBtn.onclick = () => {
+      const checkboxes = document.querySelectorAll("input[type='checkbox']");
+      checkboxes.forEach((e)=>{
+        e.checked = false;
+        deselectAllBtn.style.display = "none";
+        selectAllBtn.style.display = "unset";
+      })
+    }
+
+    selectAllBtn.onclick = () => {
+      const checkboxes = document.querySelectorAll("input[type='checkbox']");
+      checkboxes.forEach((e)=>{
+        e.checked = true;
+        deselectAllBtn.style.display = "unset";
+        selectAllBtn.style.display = "none";
+      })
+    }
+
+    deselectAllBtn.style.display = "none";
+
     // Download button
     const dlBtn = document.createElement("button");
     dlBtn.className = "btn download";
@@ -78,8 +100,9 @@ async function loadGallery() {
 
     // File actions container
     const actions = document.createElement("div");
+    const br = document.createElement("br");
     actions.className = "file-actions";
-    actions.append(tag, dlBtn, delBtn);
+    actions.append(tag, br, dlBtn, delBtn);
 
     container.append(media, actions);
     gallery.appendChild(container);
