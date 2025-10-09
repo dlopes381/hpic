@@ -33,3 +33,6 @@ Thumbs.db
 
 # Uploads folder
 public/uploads/
+
+#backup
+backup

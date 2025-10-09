@@ -137,7 +137,7 @@ div[style*="z-index: 1000"] {
   }
 
   #gallery {
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
     gap: 8px;
   }
 
@@ -158,13 +158,8 @@ div[style*="z-index: 1000"] {
 
 @media (max-width: 480px) {
   #gallery {
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
     gap: 6px;
-  }
-
-  .file-container img,
-  .file-container video {
-    max-height: 160px;
   }
 
   .btn {
