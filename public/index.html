@@ -9,26 +9,38 @@
 <body>
   <h1>📸 Hallowpics</h1>
 
-  <form id="uploadForm">
-    <input id="fileInput" type="file" name="anyfile" multiple accept="image/*,video/*">
-    <button id="uploadSelected" type="submit" class="btn">Upload Files</button>
-  </form>
-
-  <h2>Gallery</h2>
-
-  <span>Uploaded By:
-  <div id="uploaderFilterWrapper">
-    <button id="toggleFilters" class="btn">Show Filters ▼</button>
-    <div id="uploaderFilters" style="display:none;"></div>
+  <!-- Login Section -->
+  <div id="loginContainer" style="display:none; text-align:center; margin-top:40px;">
+    <h2>Welcome</h2>
+    <p>Please enter your name to continue:</p>
+    <input id="loginInput" type="text" placeholder="Your name" class="input" />
+    <button id="loginButton" class="btn">Continue</button>
   </div>
-  <br/>
-  <p>Actions</p>
-  <button id="downloadSelected" class="btn">Download Selected</button>
-  <button id="deleteSelected" class="btn">Delete Selected</button>
-  <button id="selectAll" class="btn">Select All</button>
-  <button id="deselectAll" class="btn">Deselect All</button>
 
-  <div id="gallery"></div>
+  <!-- Main App (hidden until logged in) -->
+  <div id="appContainer" style="display:none;">
+    <form id="uploadForm">
+      <input id="fileInput" type="file" name="anyfile" multiple accept="image/*,video/*">
+      <button id="uploadSelected" type="submit" class="btn">Upload Files</button>
+    </form>
+
+    <h2>Gallery</h2>
+
+    <span>Uploaded By:</span>
+    <div id="uploaderFilterWrapper">
+      <button id="toggleFilters" class="btn">Show Filters ▼</button>
+      <div id="uploaderFilters" style="display:none;"></div>
+    </div>
+    <br/>
+
+    <p>Actions</p>
+    <button id="downloadSelected" class="btn">Download Selected</button>
+    <button id="deleteSelected" class="btn">Delete Selected</button>
+    <button id="selectAll" class="btn">Select All</button>
+    <button id="deselectAll" class="btn">Deselect All</button>
+
+    <div id="gallery"></div>
+  </div>
 
   <script src="script.js"></script>
 </body>

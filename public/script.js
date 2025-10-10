@@ -1,8 +1,35 @@
 let userName = localStorage.getItem("userName");
-if (!userName) {
-  userName = prompt("Enter your name:") || "Anonymous";
-  localStorage.setItem("userName", userName);
+
+const loginContainer = document.getElementById("loginContainer");
+const loginInput = document.getElementById("loginInput");
+const loginButton = document.getElementById("loginButton");
+const appContainer = document.getElementById("appContainer");
+
+function showLogin() {
+  loginContainer.style.display = "block";
+  appContainer.style.display = "none";
 }
+
+function showApp() {
+  loginContainer.style.display = "none";
+  appContainer.style.display = "block";
+}
+
+if (!userName) {
+  showLogin();
+} else {
+  showApp();
+}
+
+// Handle login button click
+loginButton.addEventListener("click", () => {
+  const enteredName = loginInput.value.trim();
+  if (!enteredName) return alert("Please enter your name.");
+  localStorage.setItem("userName", enteredName);
+  userName = enteredName;
+  showApp();
+  loadGallery();
+});
 
 const gallery = document.getElementById("gallery");
 const uploadForm = document.getElementById("uploadForm");
@@ -12,6 +39,8 @@ const downloadSelectedBtn = document.getElementById("downloadSelected");
 const selectAllBtn = document.getElementById("selectAll");
 const deselectAllBtn = document.getElementById("deselectAll");
 const uploaderFilters = document.getElementById("uploaderFilters");
+const toggleFiltersBtn = document.getElementById("toggleFilters");
+const uploaderFiltersDiv = document.getElementById("uploaderFilters");
 let currentFilter = "All";
 
 // Load gallery from server
@@ -43,7 +72,7 @@ async function loadGallery() {
 
     // Media element
     const media = url.match(/\.(mp4|webm|ogg)$/i)
-      ? Object.assign(document.createElement("video"), { src: url, controls:true })
+      ? Object.assign(document.createElement("video"), { src: url, controls: true })
       : Object.assign(document.createElement("img"), { src: url });
 
     // Tag
@@ -57,9 +86,9 @@ async function loadGallery() {
     delBtn.className = "btn delete";
     delBtn.textContent = "Delete";
     if (userName !== "Danny Lopes") {
-      delBtn.style.display = "none"; 
+      delBtn.style.display = "none";
       deleteSelectedBtn.style.display = "none";
-    } 
+    }
     delBtn.onclick = async () => {
       await fetch(`/delete?file=${encodeURIComponent(name)}`, { method: "DELETE" });
       loadGallery();
@@ -67,21 +96,21 @@ async function loadGallery() {
 
     deselectAllBtn.onclick = () => {
       const checkboxes = document.querySelectorAll("input[type='checkbox']");
-      checkboxes.forEach((e)=>{
+      checkboxes.forEach((e) => {
         e.checked = false;
         deselectAllBtn.style.display = "none";
         selectAllBtn.style.display = "unset";
-      })
-    }
+      });
+    };
 
     selectAllBtn.onclick = () => {
       const checkboxes = document.querySelectorAll("input[type='checkbox']");
-      checkboxes.forEach((e)=>{
+      checkboxes.forEach((e) => {
         e.checked = true;
         deselectAllBtn.style.display = "unset";
         selectAllBtn.style.display = "none";
-      })
-    }
+      });
+    };
 
     deselectAllBtn.style.display = "none";
 
@@ -131,8 +160,6 @@ function renderUploaderFilters(uploaderSet) {
     uploaderFiltersDiv.appendChild(btn);
   });
 }
-
-loadGallery();
 
 // Upload with progress
 uploadForm.addEventListener("submit", async (e) => {
@@ -237,9 +264,7 @@ downloadSelectedBtn.onclick = () => {
   });
 };
 
-const toggleFiltersBtn = document.getElementById("toggleFilters");
-const uploaderFiltersDiv = document.getElementById("uploaderFilters");
-
+// Toggle uploader filters visibility
 toggleFiltersBtn.addEventListener("click", () => {
   const isHidden = uploaderFiltersDiv.style.display === "none";
   uploaderFiltersDiv.style.display = isHidden ? "flex" : "none";
