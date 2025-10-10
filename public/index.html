@@ -11,14 +11,19 @@
 
   <!-- Login Section -->
   <div id="loginContainer" style="display:none; text-align:center; margin-top:40px;">
-    <h2>Welcome</h2>
+    <h2>Welcome to Hallowpics</h2>
     <p>Please enter your name to continue:</p>
     <input id="loginInput" type="text" placeholder="Your name" class="input" />
-    <button id="loginButton" class="btn">Continue</button>
+    <button id="loginButton" class="btn">Login</button>
   </div>
 
   <!-- Main App (hidden until logged in) -->
   <div id="appContainer" style="display:none;">
+    <div id="userBar" style="text-align:right; margin-bottom:10px;">
+      <span id="userDisplay" style="cursor:pointer; font-weight:bold;"></span>
+      <button id="logoutButton" class="btn" style="display:none;">Logout</button>
+    </div>
+
     <form id="uploadForm">
       <input id="fileInput" type="file" name="anyfile" multiple accept="image/*,video/*">
       <button id="uploadSelected" type="submit" class="btn">Upload Files</button>

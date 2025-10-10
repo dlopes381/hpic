@@ -4,6 +4,8 @@ const loginContainer = document.getElementById("loginContainer");
 const loginInput = document.getElementById("loginInput");
 const loginButton = document.getElementById("loginButton");
 const appContainer = document.getElementById("appContainer");
+const userDisplay = document.getElementById("userDisplay");
+const logoutButton = document.getElementById("logoutButton");
 
 function showLogin() {
   loginContainer.style.display = "block";
@@ -13,12 +15,15 @@ function showLogin() {
 function showApp() {
   loginContainer.style.display = "none";
   appContainer.style.display = "block";
+  userDisplay.textContent = `👤 ${userName}`;
+  logoutButton.style.display = "none"; // hidden by default
 }
 
 if (!userName) {
   showLogin();
 } else {
   showApp();
+  loadGallery();
 }
 
 // Handle login button click
@@ -30,6 +35,29 @@ loginButton.addEventListener("click", () => {
   showApp();
   loadGallery();
 });
+
+// Hidden logout functionality
+userDisplay.addEventListener("click", () => {
+  // toggle logout visibility
+  logoutButton.style.display = logoutButton.style.display === "none" ? "inline-block" : "none";
+});
+
+// Also allow keyboard shortcut: Shift + L
+document.addEventListener("keydown", (e) => {
+  if (e.shiftKey && e.key.toLowerCase() === "l") {
+    logoutButton.style.display = "inline-block";
+  }
+});
+
+// Logout click handler
+logoutButton.addEventListener("click", () => {
+  localStorage.removeItem("userName");
+  userName = null;
+  logoutButton.style.display = "none";
+  showLogin();
+});
+
+// ------------------- Main App Logic --------------------
 
 const gallery = document.getElementById("gallery");
 const uploadForm = document.getElementById("uploadForm");
