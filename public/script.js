@@ -83,7 +83,6 @@ async function loadGallery() {
 
   files.forEach(({ url, name, uploader, datetime }) => {
     if (uploader) uploaderSet.add(uploader);
-
     if (currentFilter !== "All" && uploader !== currentFilter) return;
 
     const container = document.createElement("div");
@@ -95,9 +94,17 @@ async function loadGallery() {
     checkbox.dataset.filename = name;
     container.appendChild(checkbox);
 
-    const media = url.match(/\.(mp4|webm|ogg)$/i)
-      ? Object.assign(document.createElement("video"), { src: url, controls: true })
-      : Object.assign(document.createElement("img"), { src: url });
+    let media;
+    if (url.match(/\.(mp4|webm|ogg)$/i)) {
+      media = document.createElement("video");
+      media.src = url;
+      media.controls = true;
+    } else {
+      media = document.createElement("img");
+      media.src = url;
+      media.alt = name;
+      media.loading = "lazy";
+    }
 
     const tag = document.createElement("div");
     tag.className = "tag";
@@ -159,17 +166,20 @@ function renderUploaderFilters(uploaderSet) {
   });
 }
 
-// ----------------- Upload Handler -----------------
+// ----------------- Upload Handler With Cancel -----------------
+// Simplified snippet for the upload handler
+const activeUploads = [];
+
 uploadForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const files = fileInput.files;
   if (!files.length) return alert("Select at least one file.");
 
-  let completedUploads = 1;
+  let completedUploads = 0;
   const totalUploads = files.length;
 
   showUploadIndicator();
-  uploadCount.textContent = `1 of ${totalUploads}`;
+  uploadCount.textContent = `${completedUploads} of ${totalUploads}`;
 
   Array.from(files).forEach(file => {
     const formData = new FormData();
@@ -185,13 +195,17 @@ uploadForm.addEventListener("submit", (e) => {
 
     const tag = document.createElement("div");
     tag.className = "tag";
-    tag.textContent = `Uploaded by ${userName}`;
+    tag.textContent = `Uploading: ${file.name}`;
 
     const progressCircle = document.createElement("div");
     progressCircle.className = "progress-circle";
     progressCircle.textContent = "0%";
 
-    container.append(preview, tag, progressCircle);
+    const cancelBtn = document.createElement("button");
+    cancelBtn.className = "btn cancel";
+    cancelBtn.textContent = "Cancel";
+
+    container.append(preview, tag, progressCircle, cancelBtn);
     gallery.prepend(container);
 
     const xhr = new XMLHttpRequest();
@@ -206,13 +220,14 @@ uploadForm.addEventListener("submit", (e) => {
 
     xhr.onload = () => {
       progressCircle.remove();
+      cancelBtn.remove();
       completedUploads++;
       uploadCount.textContent = `${completedUploads} of ${totalUploads}`;
+      activeUploads.splice(activeUploads.indexOf(uploadObj), 1);
 
       if (completedUploads >= totalUploads) {
         hideUploadIndicator();
         loadGallery();
-        // Properly reset file input
         uploadForm.reset();
         const newInput = fileInput.cloneNode();
         fileInput.parentNode.replaceChild(newInput, fileInput);
@@ -221,14 +236,37 @@ uploadForm.addEventListener("submit", (e) => {
     };
 
     xhr.onerror = () => {
+      progressCircle.textContent = "Error";
       completedUploads++;
       uploadCount.textContent = `${completedUploads} of ${totalUploads} (error)`;
+      activeUploads.splice(activeUploads.indexOf(uploadObj), 1);
       if (completedUploads >= totalUploads) hideUploadIndicator();
+    };
+
+    const uploadObj = { xhr, container, file };
+    activeUploads.push(uploadObj);
+
+    cancelBtn.onclick = () => {
+      xhr.abort();
+      container.remove();
+      activeUploads.splice(activeUploads.indexOf(uploadObj), 1);
+
+      completedUploads++;
+      uploadCount.textContent = `${completedUploads} of ${totalUploads}`;
+
+      if (completedUploads >= totalUploads) {
+        hideUploadIndicator();
+        uploadForm.reset();
+        const newInput = fileInput.cloneNode();
+        fileInput.parentNode.replaceChild(newInput, fileInput);
+        fileInput = newInput;
+      }
     };
 
     xhr.send(formData);
   });
 });
+
 
 // ----------------- File Modal -----------------
 const modal = document.createElement("div");
