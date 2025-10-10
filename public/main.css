@@ -137,6 +137,14 @@ div[style*="z-index: 1000"] {
   padding: 15px;
 }
 
+#uploadIndicator {
+  transition: opacity 0.4s ease;
+}
+#uploadIndicator.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* ===== Responsive Mobile Fixes ===== */
 @media (max-width: 768px) {
   body {

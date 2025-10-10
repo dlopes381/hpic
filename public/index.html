@@ -17,7 +17,24 @@
     <button id="loginButton" class="btn">Login</button>
   </div>
 
-  <!-- Main App (hidden until logged in) -->
+  <!-- Upload Indicator -->
+  <div id="uploadIndicator" style="
+    display:none;
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:#222;
+    color:#fff;
+    padding:10px 20px;
+    border-radius:10px;
+    font-size:16px;
+    box-shadow:0 0 10px rgba(0,0,0,0.4);
+    z-index:2000;
+  ">
+    ⏳ Uploading... <span id="uploadCount">0</span>
+  </div>
+
+  <!-- Main App -->
   <div id="appContainer" style="display:none;">
     <div id="userBar" style="text-align:right; margin-bottom:10px;">
       <span id="userDisplay" style="cursor:pointer; font-weight:bold;"></span>
